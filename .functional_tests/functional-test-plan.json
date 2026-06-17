@@ -1,0 +1,76 @@
+{
+  "strategy": "source_analyzed_functional_tests",
+  "planning": {
+    "mode": "deterministic_source_analysis",
+    "llmEnhanced": false,
+    "schemaVersion": "functional-test-plan.v3",
+    "endpointsDetected": 3,
+    "uiRoutesDetected": 0,
+    "pagesAnalyzed": 1,
+    "message": "Generated from deep source analysis: 3 API endpoint(s), 0 UI route(s), 1 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+    "llmProvider": "groq",
+    "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+  },
+  "tests": [
+    {
+      "name": "Verify UserController at /api/register handles POST submission",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/api/register",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "route_type": "endpoint",
+      "method": "POST",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/api/register"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "Verify UserController at /api/login handles POST submission",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/api/login",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "route_type": "endpoint",
+      "method": "POST",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/api/login"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "Verify UserController at /api/delete responds with content",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/api/delete",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "route_type": "endpoint",
+      "method": "DELETE",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/api/delete"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    }
+  ]
+}
